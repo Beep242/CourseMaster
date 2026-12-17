@@ -928,3 +928,11 @@
   width: 100%;
   max-width: 640px;
 }
+
+/* Exam predictor */
+.likelihood-row { display: flex; align-items: center; gap: 0.75rem; margin: 0.35rem 0 0.5rem; }
+.likelihood-row .progress-track { flex: 1; }
+.likelihood-pct { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 3ch; text-align: right; }
+.evidence-list { margin: 0.25rem 0 0.5rem 1.1rem; padding: 0; color: var(--text-soft); font-size: 0.85rem; }
+.predicted-answer { margin-top: 0.5rem; }
+.predicted-answer summary { cursor: pointer; color: var(--accent-strong); font-size: 0.85rem; }

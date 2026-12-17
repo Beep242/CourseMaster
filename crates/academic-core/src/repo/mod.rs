@@ -5,6 +5,7 @@ pub mod card_imports;
 pub mod cards;
 pub mod courses;
 pub mod decks;
+pub mod exam_predictions;
 pub mod explanations;
 pub mod practice_tests;
 pub mod profile;

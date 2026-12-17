@@ -424,3 +424,42 @@ export interface TodaySummary {
   /** One sentence for the dashboard, or null when there is nothing to say. */
   nudge: string | null;
 }
+
+export type PredictionConfidence = "low" | "medium" | "high";
+export type PredictionBasis = "syllabus" | "past_exam" | "notes" | "general_knowledge";
+
+export interface PredictedTopic {
+  topic: string;
+  likelihood: number;
+  basis: PredictionBasis;
+  reasoning: string;
+  evidence: string[];
+  study_tip: string;
+}
+
+export interface PredictedQuestion {
+  kind: "multiple_choice" | "true_false" | "short_answer" | "problem";
+  topic: string;
+  question_text: string;
+  likelihood: "high" | "medium" | "low";
+  why: string;
+  model_answer: string;
+}
+
+export interface ExamPredictionResult {
+  summary: string;
+  confidence: PredictionConfidence;
+  confidence_note: string;
+  topics: PredictedTopic[];
+  questions: PredictedQuestion[];
+}
+
+export interface ExamPrediction {
+  id: string;
+  course_id: string;
+  assignment_id: string | null;
+  title: string;
+  /** null when a stored row could not be parsed. */
+  result: ExamPredictionResult | null;
+  created_at: string;
+}

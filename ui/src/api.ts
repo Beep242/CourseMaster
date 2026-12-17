@@ -136,6 +136,12 @@ function resolveRequest(cmd: string, args: Record<string, unknown>): Req {
       return { method: "GET", path: `/calendar-feeds/${encodeURIComponent(String(args.feedId))}/detected-courses` };
     case "link_course":
       return { method: "POST", path: "/calendar-feeds/link-course", body: args.input };
+    case "generate_exam_prediction":
+      return { method: "POST", path: `/courses/${encodeURIComponent(String(args.courseId))}/exam-predictions`, body: args.input };
+    case "list_exam_predictions":
+      return { method: "GET", path: `/courses/${encodeURIComponent(String(args.courseId))}/exam-predictions` };
+    case "delete_exam_prediction":
+      return { method: "DELETE", path: `/exam-predictions/${encodeURIComponent(String(args.id))}` };
     case "generate_study_guide":
       return { method: "POST", path: `/courses/${encodeURIComponent(String(args.courseId))}/study-guides`, body: args.input };
     case "list_study_guides":

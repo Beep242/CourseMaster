@@ -161,6 +161,11 @@ async fn main() {
             "/courses/{id}/study-guides",
             get(handlers::study::list_study_guides).post(handlers::study::generate_study_guide),
         )
+        .route(
+            "/courses/{id}/exam-predictions",
+            get(handlers::exam_predictor::list_predictions).post(handlers::exam_predictor::generate_prediction),
+        )
+        .route("/exam-predictions/{id}", axum::routing::delete(handlers::exam_predictor::delete_prediction))
         .route("/study-guides/{id}", get(handlers::study::get_study_guide))
         .route(
             "/courses/{id}/practice-tests",

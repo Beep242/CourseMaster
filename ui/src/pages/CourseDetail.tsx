@@ -3,6 +3,7 @@ import invoke from "../api";
 import type { Assignment, AssignmentStatus, Course, Syllabus, SyllabusExtraction } from "../types";
 import { IconCheck, IconDoc, IconInbox, IconPlus, IconSparkle, IconX } from "../icons";
 import { Study } from "./Study";
+import { ExamPredictor } from "./ExamPredictor";
 
 interface Props {
   courseId: string;
@@ -20,7 +21,7 @@ const STATUS_LABEL: Record<AssignmentStatus, string> = {
 export function CourseDetail({ courseId }: Props) {
   const [course, setCourse] = useState<Course | null>(null);
   const [allCourses, setAllCourses] = useState<Course[]>([]);
-  const [tab, setTab] = useState<"assignments" | "syllabus" | "ask" | "study">("assignments");
+  const [tab, setTab] = useState<"assignments" | "syllabus" | "ask" | "study" | "predictor">("assignments");
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [syllabi, setSyllabi] = useState<Syllabus[]>([]);
   const [extractions, setExtractions] = useState<Record<string, SyllabusExtraction[]>>({});
@@ -206,9 +207,13 @@ export function CourseDetail({ courseId }: Props) {
         <button type="button" className={`tab-item ${tab === "study" ? "active" : ""}`} onClick={() => setTab("study")}>
           Study
         </button>
+        <button type="button" className={`tab-item ${tab === "predictor" ? "active" : ""}`} onClick={() => setTab("predictor")}>
+          Exam Predictor
+        </button>
       </div>
 
       {tab === "study" && <Study courseId={courseId} />}
+      {tab === "predictor" && <ExamPredictor courseId={courseId} />}
 
       {tab === "assignments" && (
         <div>

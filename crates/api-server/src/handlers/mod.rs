@@ -3,6 +3,7 @@ pub mod assignments;
 pub mod calendar;
 pub mod courses;
 pub mod decks;
+pub mod exam_predictor;
 pub mod profile;
 pub mod progress;
 pub mod review;
