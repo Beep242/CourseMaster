@@ -616,3 +616,24 @@ pub struct DeckMastery {
     /// Mature cards over *total* cards — coverage, not accuracy.
     pub mastery: f64,
 }
+
+/// A saved exam prediction. `result` is the normalised model output
+/// (`summary`, `confidence`, `topics[]`, `questions[]`) -- see
+/// `document_engine::exam_predictor` for the shape.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ExamPrediction {
+    pub id: Id,
+    pub course_id: Id,
+    pub assignment_id: Option<Id>,
+    pub title: String,
+    pub result: serde_json::Value,
+    pub created_at: String,
+}
+
+/// A topic the student has been getting wrong on practice tests.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct WeakTopic {
+    pub topic: String,
+    pub wrong: u32,
+    pub total: u32,
+}

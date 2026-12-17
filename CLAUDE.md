@@ -134,3 +134,11 @@ is configured (no rustfmt.toml, clippy.toml, or eslint config).
   deploy failed exactly this way: `docker compose pull` returned `error from registry: denied` for a *public*
   image, because the VPS still had an expired `ghcr.io` entry in `/root/.docker/config.json` and Docker sends
   a stored credential rather than falling back to anonymous. `docker logout ghcr.io` fixed it — see DEPLOY.md. `data/coursemaster.db` is local dev only (`*.db` is gitignored).
+
+## Exam predictor
+
+- "Exam Predictor" is a tab in `CourseDetail` (`ui/src/pages/ExamPredictor.tsx`). Engine: `document-engine/src/exam_predictor.rs`
+  (`extract_structured`, like practice tests); storage: migration `0009_exam_predictions.sql`, one JSON blob per run.
+- Signals: the course's syllabi + pasted notes + pasted past exams; practice-attempt weak topics only shape `study_tip`.
+  `normalize` enforces the contract the model can't be trusted with: likelihood clamped, topics sorted, and **confidence
+  capped at "medium" unless notes or past exams were supplied**. Every topic carries a `basis` so the UI can show why.
